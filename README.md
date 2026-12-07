@@ -4,7 +4,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge" alt="Status" />
-    <img src="https://img.shields.io/badge/Architecture-Map--Based-blue?style=for-the-badge" alt="Architecture" />
+    <img src="https://img.shields.io/badge/Platform-Flutter%20%26%20Mobile-blue?style=for-the-badge" alt="Platform" />
     <img src="https://img.shields.io/badge/License-All%20Rights%20Reserved-red?style=for-the-badge" alt="License" />
   </p>
 </div>
@@ -24,24 +24,24 @@
 * **İnteraktif Harita Bildirimi:** Kullanıcıların kirli alanları konum koordinatları ve durum açıklamasıyla harita üzerinde işaretlemesi.
 * **Fotoğraflı Temizlik Doğrulama:** Temizlenen bölgelerin öncesi/sonrası görselleriyle doğrulanarak durumunun güncellenmesi.
 * **7 Günlük Otomatik Arşivleme:** Doğrulanan temizlik kayıtlarının harita kirliliğini önlemek amacıyla 7 gün sonunda otomatik olarak arşivlenmesi.
-* **Modern Arayüz Deneyimi:** Doğal temalı animasyonlu giriş ekranı ve kullanıcı dostu harita etkileşimi.
+* **Modern Arayüz Deneyimi:** Doğa temalı animasyonlu giriş kartı ve kullanıcı dostu harita etkileşimi.
 
 ---
 
-## Sistem Mimarisi ve Çalışma Akışı
+## Sistem Mimarisi ve Dokümantasyon (`/docs`)
 
-1. **Bildirim Oluşturma:** Kullanıcı konumu seçer, kirlilik görselini yükler ve kayıt `active` (aktif kirlilik) statüsüyle haritaya eklenir.
-2. **Temizlik & Doğrulama:** Alan temizlendiğinde doğrulama fotoğrafı yüklenir; kayıt `cleaned` (temizlendi) statüsüne geçer.
-3. **Zamanlanmış Arşivleme:** Sistem, `cleaned` statüsüne geçiş tarihini baz alarak 7 gününü dolduran kayıtları ana haritadan kaldırıp arşive taşır.
+Detaylı veri tabanı şeması, durum geçiş diyagramı ve güvenlik yaklaşımları **[docs/architecture.md](docs/architecture.md)** dosyasında yer almaktadır.
 
 ---
 
-## Örnek Kod Yaklaşımları (`/examples`)
+## Örnek Kod Modülleri (`/examples`)
 
-Uygulamanın çekirdek mantığını göstermek amacıyla izole edilmiş örnek yapılar `examples/` dizininde yer almaktadır:
+Uygulamanın temel yazılım mimarisini ve veri akışını incelemek için izole edilmiş modüller `examples/` dizininde sunulmuştur:
 
-* **`auto_archive_logic.js`**: Temizlenmiş kayıtların zaman damgası kontrolüyle 7 gün sonunda arşivlenme mantığı.
-* **`map_marker_sample.dart`**: Konum verilerinin harita katmanında durum bazlı (aktif / temizlenmiş) pinlenme yapısı.
+* **`1_report_model.dart`**: Kirlilik bildirimlerinin yaşam döngüsü (`active` → `cleaned` → `archived`) ve veri modeli.
+* **`2_geo_distance_filter.dart`**: Haversine formülü ile kullanıcının çevresindeki kirlilik noktalarını yarıçap bazlı filtreleme algoritması.
+* **`3_cleanup_verification.dart`**: Fotoğraflı temizlik doğrulama ve 7 gün sonunda otomatik arşivleme iş mantığı.
+* **`4_map_marker_builder.dart`**: Bildirim statüsüne göre harita katmanında dinamik renk ve etiket üreten pin yapılandırıcısı.
 
 ---
 
@@ -49,12 +49,12 @@ Uygulamanın çekirdek mantığını göstermek amacıyla izole edilmiş örnek 
 
 | Giriş Ekranı | Harita ve Doğrulama Akışı |
 | :---: | :---: |
-| ![Giriş Ekranı](assets/login-preview.png) | ![Harita Ekranı](assets/map-dashboard.png) |
+| ![Giriş Ekranı](assets/login-preview.jpeg) | ![Harita Ekranı](assets/map-dashboard.jpeg) |
 
 ---
 
 ## İletişim & Portfolyo
 
 Proje detayları, iş birlikleri veya canlı demo talepleri için:
-* **Web:** [suhaakyel.tech](https://suhaakyel.tech) | [suhaakyel.com.tr](https://suhaakyel.com.tr)
+* **Web:** [suhaakyel.tech](https://suhaakyel.tech) 
 * **GitHub:** [@Mehmet-343](https://github.com/Mehmet-343)
